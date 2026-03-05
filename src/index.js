@@ -1,13 +1,31 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import App from './App.js';
+import reportWebVitals from './reportWebVitals.js';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { Admin } from './Admin.js';
+import { Manager } from './Manager.js';
+import { Client } from './Client.js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+const router = createBrowserRouter([{
+  path: '',
+  element: <App />
+}, {
+  path: "/admin",
+  element: <Admin />
+}, {
+  path: "/manager",
+  element: <Manager />
+}, {
+  path: "/client",
+  element: <Client />
+}])
+
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 
